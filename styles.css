@@ -1,0 +1,33 @@
+#fondo-verde {
+    background-color: lightgreen;
+    padding: 20px;
+    transition: background-color 0.25s ease;
+}
+
+
+#fondo-verde.activo {
+    background-color: lightblue;
+}
+
+.mi-boton, .boton {
+    padding: 10px 20px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.06s ease;
+    display: inline-block;
+    margin: 5px;
+}
+
+.mi-boton:hover, .boton:hover {
+    background-color: #0056b3;
+}
+
+.mi-boton:active, .boton:active {
+    background-color: #004085;
+    transform: scale(0.98);
+}

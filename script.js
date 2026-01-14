@@ -1,61 +1,34 @@
-//Raúl Martín Rodríguez
-//Ej 1
-const Nombre = "Libreria libreriosa"
-let Gerente = "Raul"
-console.log(`mi nombre es ${Gerente} y le doy la bienvenida a= ${Nombre}.`)
+console.log('script-dom.js inicializado')
 
-//Ej 2
-//Libro:
-let Titulo = 'El principito'
-let Paginas= 67
-let Disponible = true
-let fechaReimpresión = null
-let tomo;
+window.addEventListener('DOMContentLoaded', () => {
 
-//Imprimir por pantalla titulo y paginas
-console.log (typeof Titulo,
-typeof Paginas);
+    const image = document.getElementById('imagen1')
+    if (image) {
+        image.style.display = 'none'
+    }
 
-//Ej 3
-//Creamos el objeto
-let LibroDestacado = {
-    Titulo: "La cenicienta",
-    Autor: "No se",
-    Precio: 6.7,
-    Stock: true,
-    categorias: ['infantil', 'terror', 'aventuras']
-}
+    const title = document.getElementById('titulo')
+    if (title) {
+        title.style.color = 'red'
+    }
 
-//Imprimimos el texto
-console.log('El libro ' + LibroDestacado["Titulo"] + ' Pertenece a la categoria ' + LibroDestacado["categorias"][0])
+    const paragraph1 = document.querySelector('.subtitulo.parrafo')
+    if (paragraph1) {
+        paragraph1.style.color = 'blue'
+    }
 
-//Ejercicio 4
-//Creamos los libros
-let Libro1 = {
-    Titulo: "Caperucita Roja",
-    Autor: "Hermanos Grimm",
-    Precio: 6.7,
-    Stock: true,
-    categorias: ['infantil', 'cuento', 'aventuras']
-}
+    const boton = document.querySelector('#cambiar_color');
+    const fondo = document.getElementById('fondo-verde');
+  
+    if (!boton || !fondo) {
+        console.warn('No se encontraron elementos: #cambiar_color o #fondo-verde');
+        return;
+    }
 
-let Libro2 = {
-    Titulo: "Los Tres Cerditos",
-    Autor: "Joseph Jacobs",
-    Precio: 5.5,
-    Stock: true,
-    categorias: ['infantil', 'cuento', 'fantasía']
-}
+    boton.addEventListener('click', () => {
+        fondo.classList.toggle('activo');
+    });
 
-let Libro3 = {
-    Titulo: "El Patito Feo",
-    Autor: "Hans Christian Andersen",
-    Precio: 6.0,
-    Stock: false,
-    categorias: ['infantil', 'cuento', 'emocional']
-}
+})
 
-//Imprimimos los mensajes
-let libros = [Libro1, Libro2, Libro3]
-console.log('Los libros que tenemos a la venta son =>', [libros])
-
+console.log('script-dom.js finalizado')
