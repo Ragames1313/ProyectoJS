@@ -1,33 +1,45 @@
-#fondo-verde {
-    background-color: lightgreen;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Arial", sans-serif;
+  }
+  
+  body {
+    background: #e63946;
+    color: #fff;
+  }
+  
+  .header {
     padding: 20px;
-    transition: background-color 0.25s ease;
-}
-
-
-#fondo-verde.activo {
-    background-color: lightblue;
-}
-
-.mi-boton, .boton {
-    padding: 10px 20px;
-    background-color: #007BFF;
-    color: white;
-    border: none;
-    border-radius: 5px;
+    text-align: center;
+    background: #1d3557;
+  }
+  
+  .pokedex {
+    display: grid;
+    gap: 20px;
+    padding: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  
+  .pokemon-card {
+    background: #f1faee;
+    color: #1d3557;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    transition: transform 0.2s;
+    border: 3px solid #1d3557;
+  }
+  
+  .pokemon-card img {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .pokemon-card:hover {
+    transform: scale(1.05);
     cursor: pointer;
-    font-size: 16px;
-    text-decoration: none;
-    transition: background-color 0.3s ease, transform 0.06s ease;
-    display: inline-block;
-    margin: 5px;
-}
-
-.mi-boton:hover, .boton:hover {
-    background-color: #0056b3;
-}
-
-.mi-boton:active, .boton:active {
-    background-color: #004085;
-    transform: scale(0.98);
-}
+  }
+  

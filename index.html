@@ -1,27 +1,23 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="description" content="Primer Ejercicio Sistema Libreria">
-  <meta name="author" content="Raúl Martín Rodríguez">
-  <title>Ejercicio 1</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pokedex</title>
 
-  <link rel="stylesheet" href="styles.css">
-  
-  <script src="script.js" defer></script>
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div id="fondo-verde">
-    <h1 id="titulo">Clase 14/01/2026</h1>
-    <h2 class="subtitulo">Trabajando con el DOM desde JS</h2>
-    <p class="subtitulo">hola</p> 
-    <p class="subtitulo parrafo">hola</p> 
-    <p class="parrafo">
-      Este es el primer párrafo de nuestra página web 
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit...
-    </p>
-    <img id="imagen1" src="https://www.sanvalero.es/sites/default/files/styles/slider_1902x500/public/Fuul%20frame%20j%20%281%29.jpg.webp?itok=MjebqTC4" alt="imagen">
-    <button type="button" id="cambiar_color" class="boton">Haz clic aquí</button>
-  </div>
+
+  <header class="header">
+    <h1>Pokedex</h1>
+  </header>
+
+  <!-- Contenedor donde JS pintará las cards -->
+  <main class="pokedex" id="pokedex"></main>
+
+  <!-- JS -->
+  <script src="script.js"></script>
 </body>
 </html>
