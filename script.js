@@ -1,112 +1,69 @@
-const pokedex = document.getElementById("pokedex");
-const url = "https://pokeapi.co/api/v2/pokemon?limit=12&offset=0";
+// script.js — Harry Potter characters via HP-API
+const Personajes = document.getElementById("Personajes");
 
-// Mapeo de tipos a tus clases CSS (añade/ajusta si tienes más clases)
-const typeMap = {
-  grass: "planta",
-  poison: "veneno",
-  fire: "fuego",
-  water: "agua",
-  bug: "bicho",
-  flying: "volador",
-  normal: "normal",
-  electric: "electrico",
-  rock: "roca",
-  ground: "tierra",
-  psychic: "psiquico",
-  ice: "hielo",
-  dragon: "dragon",
-  fairy: "hada",
-  fighting: "lucha",
-  ghost: "fantasma",
-  steel: "acero",
-  dark: "siniestro"
-};
+// API endpoint (todos los personajes)
+const API_URL = "https://hp-api.onrender.com/api/characters";
 
-const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+// Util: fallback image
+const FALLBACK = "https://via.placeholder.com/300x360.png?text=No+Image";
 
-// Obtiene lista y luego cada detalle
+// Petición principal y render
 const fetchData = async () => {
   try {
-    const res = await fetch(url);
+    const res = await fetch(API_URL);
     const data = await res.json();
-    data.results.forEach((p) => fetchPokemon(p.url));
+
+
+    const withImages = data.filter(c => c.image && c.image.trim() !== "");
+    const subset = withImages.slice(0, 15);
+
+    printData(subset);
   } catch (error) {
-    console.error("Error fetching list:", error);
+    console.error("Error fetching HP characters:", error);
+    Personajes.innerHTML = `<p style="color:#fff;padding:12px">Error al cargar personajes. Revisa la consola.</p>`;
   }
 };
 
-const fetchPokemon = async (pokeUrl) => {
-  try {
-    const res = await fetch(pokeUrl);
-    const pokemon = await res.json();
-    printPokemon(pokemon);
-  } catch (error) {
-    console.error("Error fetching pokemon:", error);
-  }
-};
 
-const printPokemon = (pokemon) => {
-  const article = document.createElement("article");
-  article.classList.add("pokemon-card");
+const printData = (characters) => {
+  Personajes.innerHTML = ""; 
+  characters.forEach(ch => {
+    const { name = "N/D", house = "N/D", actor = "N/D", image = "" } = ch;
 
-  // Imagen (fallback a artwork si front_default es null)
-  const img = document.createElement("img");
-  img.src =
-    pokemon.sprites.front_default ||
-    (pokemon.sprites.other &&
-      pokemon.sprites.other["official-artwork"] &&
-      pokemon.sprites.other["official-artwork"].front_default) ||
-    "";
-  img.alt = pokemon.name;
+    const article = document.createElement("article");
+    article.className = "Personaje-card";
 
-  // Título con número
-  const title = document.createElement("h2");
-  title.textContent = `#${pokemon.id.toString().padStart(3, "0")} ${capitalize(
-    pokemon.name
-  )}`;
+    const img = document.createElement("img");
+    img.alt = name;
+    img.src = image || FALLBACK;
 
-  article.append(img, title);
+    // Si la imagen falla, ponemos fallback
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = FALLBACK;
+    };
 
-  // Tipos
-  const typesContainer = document.createElement("div");
-  pokemon.types.forEach((t) => {
-    const span = document.createElement("span");
-    const cssClass = typeMap[t.type.name] || t.type.name;
-    span.classList.add("tipo", cssClass);
-    // Mostrar el nombre en mayúscula: ejemplo "Planta"
-    span.textContent = capitalize(cssClass);
-    typesContainer.appendChild(span);
+    const title = document.createElement("h2");
+    title.textContent = name;
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = `Casa: ${house || "N/D"}`;
+
+    const small = document.createElement("div");
+    small.className = "small";
+    small.textContent = `Actor/Actriz: ${actor || "N/D"}`;
+
+    const btn = document.createElement("button");
+    btn.className = "ver-mas";
+    btn.type = "button";
+    btn.textContent = "Ver más";
+    // NO añadimos funcionalidad al botón por ahora
+
+    article.append(img, title, meta, small, btn);
+    Personajes.appendChild(article);
   });
-  article.appendChild(typesContainer);
-
-  // Stats: altura y peso 
-  const stats = document.createElement("div");
-  stats.classList.add("stats");
-
-  const heightMeters = (pokemon.height / 10).toFixed(1); // decímetros -> m
-  const weightKg = (pokemon.weight / 10).toFixed(1); // hectogramos -> kg
-
-  const heightEl = document.createElement("p");
-  heightEl.classList.add("stat");
-  heightEl.textContent = `Altura: ${heightMeters} m`;
-
-  const weightEl = document.createElement("p");
-  weightEl.classList.add("stat");
-  weightEl.textContent = `Peso: ${weightKg} kg`;
-
-  stats.append(heightEl, weightEl);
-  article.appendChild(stats);
-
-  // Botón "Ver más" que no hace nada
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.classList.add("ver-mas");
-  btn.textContent = "Ver más";
-
-  article.appendChild(btn);
-
-  pokedex.appendChild(article);
 };
 
+// Ejecuta
 fetchData();

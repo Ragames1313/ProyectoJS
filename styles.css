@@ -1,45 +1,135 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Arial", sans-serif;
-  }
-  
-  body {
-    background: #e63946;
-    color: #fff;
-  }
-  
-  .header {
-    padding: 20px;
-    text-align: center;
-    background: #1d3557;
-  }
-  
-  .pokedex {
-    display: grid;
-    gap: 20px;
-    padding: 30px;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  }
-  
-  .pokemon-card {
-    background: #f1faee;
-    color: #1d3557;
-    padding: 20px;
-    border-radius: 12px;
-    text-align: center;
-    transition: transform 0.2s;
-    border: 3px solid #1d3557;
-  }
-  
-  .pokemon-card img {
-    width: 120px;
-    height: 120px;
-  }
-  
-  .pokemon-card:hover {
-    transform: scale(1.05);
-    cursor: pointer;
-  }
-  
+:root{
+  --bg1:#0b2545;    /* deep blue */
+  --bg2:#08203a;
+  --card:#f7f7fb;
+  --accent:#6b2e8a; /* purple-ish */
+  --muted:#5b6b7a;
+  --shadow: 0 12px 34px rgba(3,12,30,0.25);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Nunito", Arial, sans-serif;
+  background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+  color:#f1f6fb;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Header */
+.header{
+  text-align:center;
+  padding:30px 16px 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.header h1{
+  margin:0;
+  color:var(--card);
+  font-size:28px;
+  font-weight:800;
+}
+.header .subtitle{
+  margin-top:6px;
+  color:rgba(255,255,255,0.78);
+  font-size:14px;
+}
+
+/* Grid */
+.Personajes{
+  max-width:1200px;
+  margin:26px auto;
+  padding: 18px;
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap:20px;
+}
+
+/* Card */
+.Personaje-card{
+  background: var(--card);
+  border-radius:14px;
+  padding:16px 14px;
+  text-align:center;
+  box-shadow: var(--shadow);
+  border: 2px solid rgba(15,23,42,0.06);
+  transition: transform .14s ease, box-shadow .14s ease;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  min-height: 300px;
+  color:#0b1630;
+  position:relative;
+}
+.Personaje-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px rgba(3,12,30,0.22);
+}
+
+/* Image */
+.Personaje-card img{
+  width:140px;
+  height:160px;
+  object-fit:cover;
+  border-radius:10px;
+  border: 3px solid rgba(107,46,138,0.06);
+  background: linear-gradient(180deg,#fff,#f2f4ff);
+}
+
+/* Name */
+.Personaje-card h2{
+  margin:12px 0 6px;
+  font-size:18px;
+  color:var(--accent);
+  line-height:1.1;
+  text-wrap:balance;
+}
+
+/* Meta */
+.Personaje-card .meta{
+  font-size:13px;
+  color:#222b3a;
+  opacity:0.85;
+  margin:6px 0 6px;
+  min-height:36px;
+}
+
+/* Extra small info */
+.Personaje-card .small{
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+
+/* Button */
+.ver-mas{
+  margin-top:auto;
+  padding:9px 14px;
+  border-radius:10px;
+  border:none;
+  background:var(--accent);
+  color:white;
+  font-weight:800;
+  cursor:pointer;
+  font-size:13px;
+  box-shadow: 0 8px 18px rgba(107,46,138,0.18);
+}
+.ver-mas:active{transform:translateY(1px)}
+
+/* Footer */
+.footer{
+  text-align:center;
+  padding:18px 8px 40px;
+  color:rgba(255,255,255,0.8);
+  opacity:0.92;
+}
+.footer a{ color:#ffd7ff; text-decoration:none; font-weight:700; }
+
+/* Responsive tweaks */
+@media (max-width:520px){
+  .Personajes { gap:14px; padding:12px; }
+  .Personaje-card { min-height: 320px; padding:12px; }
+  .header h1{ font-size:20px;}
+}
